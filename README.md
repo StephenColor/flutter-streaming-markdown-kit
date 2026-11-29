@@ -10,7 +10,7 @@ third-party dependencies.**
 > not the source. The full Flutter source is sold with a commercial licence:
 >
 > **[Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)**
-> · **[Codester — $17](https://www.codester.com/items/77177/streamkit-flutter-streaming-chat-ui-kit)**
+> · **[Codester — $15](https://www.codester.com/items/77177/streamkit-flutter-streaming-chat-ui-kit)**
 
 ![Streaming answer](showcase/screen-1-chat-streaming.png)
 
