@@ -1,3 +1,5 @@
+**English** | [简体中文](README_ZH.md)
+
 # StreamKit for Flutter ⚡
 
 **The AI chat surface for Flutter: streamed markdown that never flickers, code
@@ -62,4 +64,5 @@ Flutter 3.22+ (tested on 3.50) · Dart 3 · no third-party packages.
 ## Licence
 
 Commercial, one licence per developer: unlimited apps, client work, closed-source
-modifications. No resale or redistribution of the source.
+modifications. No resale or redistribution of the source. Full terms in
+[`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md).
