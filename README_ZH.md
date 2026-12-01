@@ -4,7 +4,9 @@
 
 **Flutter 的 AI 聊天渲染层**：流动的 Markdown 不抖不闪、代码块带语法高亮、工具调用卡片、思考过程面板 —— **零第三方依赖**。
 
-> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_streaming_markdown_kit` 1.0.0，`lib/` 下 25 个 Dart 文件、4,758 行）作为付费套件出售。
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_streaming_markdown_kit` 1.1.0，`lib/` 下 25 个 Dart 文件、约 4,870 行）作为付费套件出售。
+>
+> **v1.1（2026-12-01）**：打字机新增 `pause()` / `resume()` 与音频时钟同步；未闭合代码块停止流式后不再残留 `Streaming` 标记。已购买者的免费更新。
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
@@ -25,11 +27,11 @@ StreamKit 把聊天表面拆成八层，每层只解决其中一个问题：
 
 | 分层 | 做什么 |
 | --- | --- |
-| `TypewriterController` | 跟随 vsync 的打字机控制器，320 字符/秒；当积压超过约 0.9 秒时自动提速，所以再快的模型也跑不到屏幕前面 |
+| `TypewriterController` | 跟随 vsync 的打字机控制器，320 字符/秒；积压超过约 0.9 秒自动提速。`pause()` / `resume()` 供语音暂停时原地停住，`syncTo()` 让 TTS 音频时钟逐字驱动显示 |
 | `MarkdownParser` | 块级解析：标题、嵌套列表与硬换行列表、任务列表、引用、代码围栏、表格；即使输入只有半个语法前缀也绝不抛异常 |
 | `InlineParser` | 粗体 / 斜体 / 行内代码 / 删除线 / 链接；宽容模式下，未闭合的 `**` 会把本行剩余文字直接加粗，而不是露出星号 |
 | `StreamingMarkdownView` | 绘制块级结果，光标始终停在最后一个文本块上 |
-| `CodeBlockView` | **14 种语言**语法高亮、行号、横向滚动、软换行开关、一键复制 |
+| `CodeBlockView` | **14 种语言**语法高亮、行号、横向滚动、软换行开关、一键复制；半截代码块只在真正流式时带 `Streaming` 标记 |
 | `ToolCallCard` | 排队 → 执行中 → 完成 / 失败，显示耗时，参数与结果可展开 |
 | `ThinkingPanel` | 可折叠的推理过程，带呼吸式实时指示 |
 | `StreamKitTheme` | 明暗两套色板（`ThemeExtension`），状态栏字色自动匹配 |
@@ -85,13 +87,18 @@ final controller = TypewriterController(vsync: this);
 controller.push(delta);        // 收到片段就推
 controller.visibleText;        // 当前应该绘制的文本
 controller.skipToEnd();        // 用户点击“跳过动画”时立即完成
+
+// 语音朗读时，文字跟着声音走：
+controller.pause();             // 播放暂停，已到的文字留在缓冲区
+controller.resume();            // 继续播放，从原处接着显示
+controller.syncTo(spokenChars); // 或 syncToPosition(音频位置, charIndexAt: ...)
 ```
 
 `ToolCallCard` 接收一个 `ToolCall`（名称、状态、耗时、参数与结果 JSON），`ThinkingPanel` 接收累积的思考文本；两者都能挂在同一条 assistant 消息下面，顺序与流式到达的顺序一致。
 
 ## 质量基线与实测数据
 
-- **65 项测试**（`flutter test`，8 个测试文件）全部通过，覆盖：混合文档的**每一个前缀**都能解析、高亮器处理半截输入、剪贴板复制、320 dp 宽 + 2 倍字号无溢出
+- **81 项测试**（`flutter test`，8 个测试文件）全部通过，覆盖：混合文档的**每一个前缀**都能解析、高亮器处理半截输入、剪贴板复制、未闭合代码块的 `Streaming` 标记（流式中显示 / 停止后消失）、打字机暂停 / 恢复与音频位置同步、320 dp 宽 + 2 倍字号无溢出
 - `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
 - 除 Flutter SDK 外**没有任何依赖**：没有 `flutter_markdown`、没有 `flutter_highlight`、没有 `google_fonts`、没有状态管理库
 - 演示 App 用脚本化数据流，离线可跑，不需要 API Key
@@ -99,7 +106,7 @@ controller.skipToEnd();        // 用户点击“跳过动画”时立即完成
 
 ## 环境要求
 
-Flutter 3.22+（实测 3.50）· Dart 3 · 无第三方包。
+Flutter 3.35+（实测 3.50）· Dart 3 · 无第三方包。
 
 ## 商业授权
 

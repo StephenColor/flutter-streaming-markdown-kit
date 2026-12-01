@@ -14,6 +14,10 @@ third-party dependencies.**
 > **[Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)**
 > · **[Codester — $15](https://www.codester.com/items/77177/streamkit-flutter-streaming-chat-ui-kit)**
 
+> **v1.1** (2026-12-01): `pause()` / `resume()` and audio-clock sync for the
+> typewriter; the "Streaming" label on an unclosed code block now clears as soon
+> as the stream stops. Free update for existing licence holders.
+
 ![Streaming answer](showcase/screen-1-chat-streaming.png)
 
 ## What it is
@@ -27,11 +31,11 @@ StreamKit splits the surface into layers that each solve one of them:
 
 | Layer | What it does |
 | --- | --- |
-| `TypewriterController` | Vsync typewriter at 320 chars/s that accelerates when the backlog passes ~0.9 s, so a fast model never outruns the screen. |
+| `TypewriterController` | Vsync typewriter at 320 chars/s that accelerates when the backlog passes ~0.9 s, so a fast model never outruns the screen. `pause()` / `resume()` for a paused voice, `syncTo()` to follow a TTS audio clock. |
 | `MarkdownParser` | Block-level parser — headings, nested and hard-wrapped lists, task lists, quotes, fenced code, tables — that never throws on a prefix. |
 | `InlineParser` | Bold/italic/code/strike/links; in tolerant mode an unclosed `**` styles the rest of the line instead of showing asterisks. |
 | `StreamingMarkdownView` | Paints the blocks, keeps the caret on the last text block. |
-| `CodeBlockView` | 14 grammars, line numbers, horizontal scrolling, soft-wrap toggle, one-tap copy. |
+| `CodeBlockView` | 14 grammars, line numbers, horizontal scrolling, soft-wrap toggle, one-tap copy. A half-typed fence is labelled "Streaming" only while the message really is streaming. |
 | `ToolCallCard` | Queued → running → done/failed with duration, expandable arguments and results. |
 | `ThinkingPanel` | Collapsible reasoning trace with a live pulse. |
 | `StreamKitTheme` | Light and dark palettes as a `ThemeExtension`, matched status-bar brightness. |
@@ -46,9 +50,10 @@ StreamKit splits the surface into layers that each solve one of them:
 
 ## Verified
 
-- **65 tests** (`flutter test`) — parser on every prefix of a mixed document,
-  highlighter on partial input, clipboard copy, 320 dp at 2× text scale with no
-  overflow.
+- **81 tests** (`flutter test`) — parser on every prefix of a mixed document,
+  highlighter on partial input, clipboard copy, the streaming label on an
+  unclosed fence (on and off), typewriter pause / resume / audio-clock sync,
+  320 dp at 2× text scale with no overflow.
 - `flutter analyze`: **0 issues** on Flutter 3.50 / Dart 3.14.
 - No packages beyond the Flutter SDK: no `flutter_markdown`, no
   `flutter_highlight`, no `google_fonts`, no state management.
@@ -59,7 +64,7 @@ rasteriser, not mocked up in an image editor.
 
 ## Requirements
 
-Flutter 3.22+ (tested on 3.50) · Dart 3 · no third-party packages.
+Flutter 3.35+ (tested on 3.50) · Dart 3 · no third-party packages.
 
 ## Licence
 
