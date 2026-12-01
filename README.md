@@ -17,6 +17,8 @@ third-party dependencies.**
 > **v1.1** (2026-12-01): `pause()` / `resume()` and audio-clock sync for the
 > typewriter; the "Streaming" label on an unclosed code block now clears as soon
 > as the stream stops. Free update for existing licence holders.
+>
+> Full history: [CHANGELOG.md](CHANGELOG.md)
 
 ![Streaming answer](showcase/screen-1-chat-streaming.png)
 
