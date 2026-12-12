@@ -2,6 +2,10 @@
 
 # StreamKit for Flutter ⚡
 
+> ### 🎮 [Try the interactive live demo →](https://stephencolor.github.io/flutter-ai-starter-kit/)
+>
+> A clickable HTML demo of the kits in this series — streamed markdown chat, a full voice turn and a kanban board — and all ten kits in one place. No install, no signup.
+
 **The AI chat surface for Flutter: streamed markdown that never flickers, code
 blocks with syntax highlighting, tool-call cards and thinking panels — with zero
 third-party dependencies.**

@@ -1,5 +1,9 @@
 # StreamKit for Flutter ⚡
 
+> ### 🎮 [在线交互试玩 →](https://stephencolor.github.io/flutter-ai-starter-kit/)
+>
+> 这一系列套件的可点击 HTML 演示：流式 Markdown 对话、一次完整语音回合、一块看板，十款套件一页看完。不用安装、不用注册。
+
 [English](README.md) | **简体中文**
 
 **Flutter 的 AI 聊天渲染层**：流动的 Markdown 不抖不闪、代码块带语法高亮、工具调用卡片、思考过程面板 —— **零第三方依赖**。
