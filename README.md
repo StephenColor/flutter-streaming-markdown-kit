@@ -15,7 +15,7 @@ third-party dependencies.**
 > This repository is the product page. It contains the README and screenshots,
 > not the source. The full Flutter source is sold with a commercial licence:
 >
-> **[Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)**
+> **[Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)**
 > · **[Codester — $15](https://www.codester.com/items/77177/streamkit-flutter-streaming-chat-ui-kit)**
 
 > **v1.1** (2026-12-01): `pause()` / `resume()` and audio-clock sync for the
@@ -83,7 +83,7 @@ modifications. No resale or redistribution of the source. Full terms in
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,676 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $29.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

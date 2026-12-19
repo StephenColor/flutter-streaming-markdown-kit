@@ -16,7 +16,7 @@
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
-| **Gumroad**（一次买断，含源码 ZIP） | **$2.90** | [stephencolor.gumroad.com/l/flutter-streaming-markdown-kit](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit) |
+| **Gumroad**（一次买断，含源码 ZIP） | **$1.90** | [stephencolor.gumroad.com/l/flutter-streaming-markdown-kit](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit) |
 | **Codester**（一次买断，含源码） | **$15** | [codester.com/items/77177](https://www.codester.com/items/77177/streamkit-flutter-streaming-chat-ui-kit) |
 
 [![StreamKit 全部界面](showcase/screens-overview.png)](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)
@@ -141,7 +141,7 @@ Flutter 3.35+（实测 3.50）· Dart 3 · 无第三方包。
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,676 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $29.00。
+十款零依赖 Flutter 套件，合计 1,676 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
