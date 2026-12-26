@@ -8,7 +8,9 @@
 
 **Flutter 的 AI 聊天渲染层**：流动的 Markdown 不抖不闪、代码块带语法高亮、工具调用卡片、思考过程面板 —— **零第三方依赖**。
 
-> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_streaming_markdown_kit` 1.1.0，`lib/` 下 25 个 Dart 文件、约 4,870 行）作为付费套件出售。
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_streaming_markdown_kit` 1.1.1，`lib/` 下 25 个 Dart 文件、约 4,970 行）作为付费套件出售。
+>
+> **v1.1.1（2026-12-26）**：思考面板标题与消息操作栏在 320dp 下 3.0 倍字号内不再溢出；代码块行框与行号随字号缩放；打字机改为按码点推进，不会把 emoji 劈成两半。已购买者的免费更新。
 >
 > **v1.1（2026-12-01）**：打字机新增 `pause()` / `resume()` 与音频时钟同步；未闭合代码块停止流式后不再残留 `Streaming` 标记。已购买者的免费更新。
 >
@@ -104,7 +106,7 @@ controller.syncTo(spokenChars); // 或 syncToPosition(音频位置, charIndexAt:
 
 ## 质量基线与实测数据
 
-- **81 项测试**（`flutter test`，8 个测试文件）全部通过，覆盖：混合文档的**每一个前缀**都能解析、高亮器处理半截输入、剪贴板复制、未闭合代码块的 `Streaming` 标记（流式中显示 / 停止后消失）、打字机暂停 / 恢复与音频位置同步、320 dp 宽 + 2 倍字号无溢出
+- **89 项测试**（`flutter test`，8 个测试文件）全部通过，覆盖：混合文档的**每一个前缀**都能解析、高亮器处理半截输入、剪贴板复制、未闭合代码块的 `Streaming` 标记（流式中显示 / 停止后消失）、打字机暂停 / 恢复与音频位置同步、打字机按码点推进（不拆 emoji 代理对）、320 dp 宽 + 3.0 倍字号下消息、思考面板标题、操作栏、代码块、表格与输入框无溢出
 - `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
 - 除 Flutter SDK 外**没有任何依赖**：没有 `flutter_markdown`、没有 `flutter_highlight`、没有 `google_fonts`、没有状态管理库
 - 演示 App 用脚本化数据流，离线可跑，不需要 API Key
@@ -141,7 +143,7 @@ Flutter 3.35+（实测 3.50）· Dart 3 · 无第三方包。
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,699 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
+十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

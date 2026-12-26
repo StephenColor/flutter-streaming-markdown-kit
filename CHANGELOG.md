@@ -4,6 +4,37 @@ All notable changes to StreamKit for Flutter (`flutter_streaming_markdown_kit`).
 The package follows semantic versioning; minor releases within 1.x are free
 updates for existing licence holders.
 
+## 1.1.1 — 2026-12-26
+
+### Fixed
+
+- **Thinking panel header no longer overflows on a 320 dp phone.** The label
+  and duration now share the row inside an `Expanded` `Wrap`, so they move to
+  a second run when the text is enlarged and ellipsize at extreme scales; the
+  row is clean from 1.0× through 3.0× (it used to overflow from 1.3×).
+- **Assistant action bar (Copy + Regenerate) no longer overflows.** The
+  actions use a `Wrap` and the Regenerate label is flexible, so the bar wraps
+  or ellipsizes instead of overflowing at 320 dp from 1.3× through 3.0×.
+- **Code block line boxes scale with the text size.** The fixed 20 dp line
+  box clipped and overlapped lines (and their line numbers) at any scale above
+  1.0×. The line height is now `12.5 × 1.6` times the text scaler — 60 dp at
+  3.0× — shared by the code lines, the gutter numbers and the gutter width.
+- **Typewriter reveal is code-point safe.** `TypewriterController` stepped and
+  sliced by UTF-16 code unit, so a frame could end on a lone high surrogate
+  (half an emoji, for example). Steps now round up to the next code-point
+  boundary, `visibleText` / `syncTo` round down to one, and a chunk cut
+  between the two halves of a surrogate pair is held back until its other
+  half arrives.
+
+### Tests
+
+- 8 new tests (89 total): the thinking header at 320 dp for 1.0×–3.0× (with
+  duration and with the pulse), the assistant action bar for 1.0×–3.0×,
+  scaled code line boxes vs the natural text height and line-number spacing
+  for 1.0×–3.0×, and four typewriter code-point tests (slow reveal, default
+  speed, split chunk, `syncTo` snap).
+- `flutter analyze` — no issues. `flutter test` — **89 tests** passing.
+
 ## 1.1.0 — 2026-12-01
 
 Closes the two gaps developers hit first when they wire StreamKit into a real

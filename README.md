@@ -18,6 +18,11 @@ third-party dependencies.**
 > **[Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-streaming-markdown-kit)**
 > · **[Codester — $15](https://www.codester.com/items/77177/streamkit-flutter-streaming-chat-ui-kit)**
 
+> **v1.1.1** (2026-12-26): the thinking panel header and the message action
+> bar stay inside a 320 dp screen through 3.0× text, code-block line boxes and
+> line numbers scale with the text, and the typewriter is code-point safe.
+> Free update for existing licence holders.
+>
 > **v1.1** (2026-12-01): `pause()` / `resume()` and audio-clock sync for the
 > typewriter; the "Streaming" label on an unclosed code block now clears as soon
 > as the stream stops. Free update for existing licence holders.
@@ -56,10 +61,11 @@ StreamKit splits the surface into layers that each solve one of them:
 
 ## Verified
 
-- **81 tests** (`flutter test`) — parser on every prefix of a mixed document,
+- **89 tests** (`flutter test`) — parser on every prefix of a mixed document,
   highlighter on partial input, clipboard copy, the streaming label on an
-  unclosed fence (on and off), typewriter pause / resume / audio-clock sync,
-  320 dp at 2× text scale with no overflow.
+  unclosed fence (on and off), typewriter pause / resume / audio-clock sync and
+  code-point-safe reveal, 320 dp through 3.0× text scale with no overflow in
+  the message, thinking panel header, action bar, code block, table and composer.
 - `flutter analyze`: **0 issues** on Flutter 3.50 / Dart 3.14.
 - No packages beyond the Flutter SDK: no `flutter_markdown`, no
   `flutter_highlight`, no `google_fonts`, no state management.
@@ -82,7 +88,7 @@ modifications. No resale or redistribution of the source. Full terms in
 
 ## The Flutter Production Suite
 
-Ten zero-dependency Flutter kits, 1,699 tests between them. This one is part of the series — the
+Ten zero-dependency Flutter kits, 1,731 tests between them. This one is part of the series — the
 [10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
